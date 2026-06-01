@@ -1,103 +1,96 @@
+/* ==========================================================================
+   Social Icons — Fixed sidebar with magnetic hover
+   ========================================================================== */
+
 .icons-section {
   position: fixed;
-  max-width: var(--cMaxWidth);
-  width: var(--cWidth);
-  bottom: 0;
-  z-index: 99;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.social-icons {
-  position: absolute;
-  left: -20px;
   bottom: 20px;
-  display: none;
+  left: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  opacity: 0;
+}
+
+.social-icons {
+  display: flex;
   flex-direction: column;
   gap: 8px;
-  z-index: 999;
-  padding: 10px;
 }
-.social-icons:hover {
-  transition: 0.3s;
-  color: var(--backgroundColor);
-}
-.social-icons a:hover {
-  color: var(--backgroundColor);
-  /* transform: scale(1.2); */
-}
+
 .social-icons span {
-  width: 50px;
-  height: 50px;
+  width: 42px;
+  height: 42px;
   position: relative;
   display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.social-icons a {
-  --siLeft: 50%;
-  --siTop: 50%;
+
+.social-icons span a {
   position: absolute;
-  left: var(--siLeft, 50%);
   top: var(--siTop, 50%);
+  left: var(--siLeft, 50%);
   transform: translate(-50%, -50%);
-  display: flex;
-  font-size: 23px;
-  will-change: left, top;
-  transition: transform 0.3s ease-out;
-}
-.resume-button {
-  position: absolute;
-  z-index: 99;
-  display: flex;
-  gap: 5px;
-  bottom: 40px;
-  right: 0;
-  width: auto;
-  text-wrap: nowrap;
-  letter-spacing: 4px;
-  font-size: 15px;
-  line-height: 15px;
-  font-weight: 600;
-  color: #5e5e5e;
-  cursor: pointer;
-  transition: 0.5s;
-  transform-origin: left bottom;
-  transform: translateX(100%) rotateZ(-90deg);
-}
-.resume-button:hover {
-  color: #fff;
-}
-div.resume-button span {
-  color: #fff;
-  font-size: 17px;
-  margin-top: -1px;
+  font-size: 18px;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
-.check-line {
-  position: fixed;
-  top: 655px;
-  left: 0;
-  height: 1px;
-  background-color: #ffffff;
-  width: 100%;
-  z-index: 99999;
+
+.social-icons span a:hover {
+  color: var(--accent-start);
 }
-@media only screen and (min-width: 900px) {
-  .social-icons {
-    display: flex;
-    gap: 20px;
+
+/* Resume button */
+.resume-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.resume-button:hover {
+  border-color: rgba(6, 182, 212, 0.3);
+  color: var(--accent-start);
+}
+
+.resume-button span {
+  font-size: 14px;
+  display: flex;
+}
+
+/* ── Responsive: hide on very small screens ── */
+@media only screen and (max-width: 600px) {
+  .icons-section {
+    bottom: 12px;
+    left: 12px;
   }
-  .social-icons a {
-    font-size: 28px;
-  }
-}
-@media only screen and (min-width: 768px) {
+
   .resume-button {
-    transform: none;
-    font-size: 20px;
-    line-height: 20px;
+    font-size: 10px;
+    padding: 6px 10px;
   }
-  div.resume-button span {
-    font-size: 23px;
-    margin-top: -1.5px;
+}
+
+@media only screen and (min-width: 1200px) {
+  .icons-section {
+    bottom: 30px;
+    left: 30px;
   }
 }

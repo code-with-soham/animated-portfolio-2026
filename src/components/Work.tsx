@@ -1,97 +1,108 @@
 import "./styles/Work.css";
-import WorkImage from "./WorkImage";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef, useCallback } from "react";
+import { projects } from "../data/projects";
+import type { Project } from "../data/projects";
+import { MdArrowOutward } from "react-icons/md";
 
-gsap.registerPlugin(useGSAP);
-
-const projects = [
-  {
-    name: "AI Mock Interview Platform",
-    category: "Full Stack — AI Powered",
-    tools: "React, Tailwind CSS, Node.js, Express.js, Gemini API, MongoDB, JWT",
-    image: "/images/placeholder.webp",
-    link: "#",
-  },
-  {
-    name: "Event Booking System",
-    category: "Full Stack — MERN",
-    tools: "React, Tailwind CSS, Node.js, Express.js, MongoDB, REST APIs, JWT",
-    image: "/images/placeholder.webp",
-    link: "#",
-  },
-  {
-    name: "PhonePe Backend",
-    category: "Backend — REST API",
-    tools: "Node.js, Express.js, RESTful APIs, JWT, MongoDB",
-    image: "/images/placeholder.webp",
-    link: "#",
-  },
-];
+const gridSpanClass: Record<Project["gridSpan"], string> = {
+  large: "bento-large",
+  tall: "bento-tall",
+  wide: "bento-wide",
+  normal: "",
+};
 
 const Work = () => {
-  useGSAP(() => {
-  let translateX: number = 0;
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
-  function setTranslateX() {
-    const box = document.getElementsByClassName("work-box");
-    const rectLeft = document
-      .querySelector(".work-container")!
-      .getBoundingClientRect().left;
-    const rect = box[0].getBoundingClientRect();
-    const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-    let padding: number =
-      parseInt(window.getComputedStyle(box[0]).padding) / 2;
-    translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
-  }
-
-  setTranslateX();
-
-  let timeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".work-section",
-      start: "top top",
-      end: `+=${translateX}`, // Use actual scroll width
-      scrub: true,
-      pin: true,
-      id: "work",
+  const setCardRef = useCallback(
+    (el: HTMLDivElement | null, index: number) => {
+      cardsRef.current[index] = el;
     },
-  });
+    []
+  );
 
-  timeline.to(".work-flex", {
-    x: -translateX,
-    ease: "none",
-  });
+  // IntersectionObserver-based scroll reveal (lightweight, no GSAP overhead)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("work-card-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+    );
 
-  // Clean up (optional, good practice)
-  return () => {
-    timeline.kill();
-    ScrollTrigger.getById("work")?.kill();
-  };
-}, []);
+    cardsRef.current.forEach((card) => {
+      if (card) observer.observe(card);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
-        <h2>
-          My <span>Work</span>
-        </h2>
-        <div className="work-flex">
-          {projects.map((project, index) => (
-            <div className="work-box" key={index}>
-              <div className="work-info">
-                <div className="work-title">
-                  <h3>0{index + 1}</h3>
+        <div className="work-header">
+          <h2>
+            Selected <span className="gradient-text">Work</span>
+          </h2>
+          <p className="work-subtitle">
+            A curated collection of projects showcasing full-stack development and AI integration.
+          </p>
+        </div>
 
-                  <div>
-                    <h4>{project.name}</h4>
-                    <p>{project.category}</p>
-                  </div>
+        <div className="bento-grid work-grid">
+          {projects.map((project, index) => (
+            <div
+              className={`work-card ${gridSpanClass[project.gridSpan]}`}
+              key={index}
+              ref={(el) => setCardRef(el, index)}
+              style={{ transitionDelay: `${index * 0.1}s` }}
+            >
+              <div className="work-card-glow"></div>
+              <div className="work-card-content">
+                <div className="work-card-top">
+                  <span className="work-card-number">
+                    0{index + 1}
+                  </span>
+                  <span className="work-card-category">
+                    {project.category}
+                  </span>
                 </div>
-                <h4>Tools and features</h4>
-                <p>{project.tools}</p>
+
+                <div className="work-card-body">
+                  <h3 className="work-card-title">{project.name}</h3>
+                  <p className="work-card-desc">{project.description}</p>
+                </div>
+
+                <div className="work-card-bottom">
+                  <div className="work-card-tools">
+                    {project.tools.map((tool, i) => (
+                      <span className="work-tool-tag" key={i}>
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+
+                  {project.link && project.link !== "#" && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="work-card-link"
+                      data-cursor="disable"
+                    >
+                      <MdArrowOutward />
+                    </a>
+                  )}
+                </div>
               </div>
-              <WorkImage image={project.image} alt={project.name} link={project.link} />
+
+              {/* Gradient border effect */}
+              <div className="work-card-border"></div>
             </div>
           ))}
         </div>

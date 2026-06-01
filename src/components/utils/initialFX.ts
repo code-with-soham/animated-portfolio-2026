@@ -9,7 +9,7 @@ export function initialFX() {
   smoother.paused(false);
   document.getElementsByTagName("main")[0].classList.add("main-active");
   gsap.to("body", {
-    backgroundColor: "#0b080c",
+    backgroundColor: "#09090b",
     duration: 0.5,
     delay: 1,
   });
@@ -63,6 +63,19 @@ export function initialFX() {
       delay: 0.8,
     }
   );
+
+  // Fade in accent line
+  gsap.fromTo(
+    ".landing-accent-line",
+    { scaleX: 0, transformOrigin: "left center" },
+    {
+      scaleX: 1,
+      duration: 0.8,
+      ease: "power2.out",
+      delay: 1.0,
+    }
+  );
+
   gsap.fromTo(
     [".header", ".icons-section", ".nav-fade"],
     { opacity: 0 },

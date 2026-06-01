@@ -1,11 +1,9 @@
-import {
-  FaGithub,
-  FaLinkedinIn,
-} from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
 import HoverLinks from "./HoverLinks";
+import { siteConfig } from "../data/siteConfig";
 
 const SocialIcons = () => {
   useEffect(() => {
@@ -58,17 +56,21 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://github.com/code-with-soham" target="_blank">
+          <a href={siteConfig.social.github} target="_blank">
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href="https://www.linkedin.com/in/soham-kundu-b5a9a0250/" target="_blank">
+          <a href={siteConfig.social.linkedin} target="_blank">
             <FaLinkedinIn />
           </a>
         </span>
       </div>
-      <a className="resume-button" href="#">
+      <a
+        className="resume-button"
+        href={siteConfig.social.resume}
+        target="_blank"
+      >
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />

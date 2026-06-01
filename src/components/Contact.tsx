@@ -1,30 +1,34 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
+import { siteConfig } from "../data/siteConfig";
 
 const Contact = () => {
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
+        {/* Gradient divider */}
+        <div className="contact-divider"></div>
+
         <h3>Contact</h3>
         <div className="contact-flex">
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:sohamkundu84@gmail.com" data-cursor="disable">
-                sohamkundu84@gmail.com
+              <a href={`mailto:${siteConfig.contact.email}`} data-cursor="disable">
+                {siteConfig.contact.email}
               </a>
             </p>
             <h4>Phone</h4>
             <p>
-              <a href="tel:+917557804027" data-cursor="disable">
-                +91 75578 04027
+              <a href={siteConfig.contact.phoneHref} data-cursor="disable">
+                {siteConfig.contact.phone}
               </a>
             </p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>
             <a
-              href="https://github.com/code-with-soham"
+              href={siteConfig.social.github}
               target="_blank"
               data-cursor="disable"
               className="contact-social"
@@ -32,7 +36,7 @@ const Contact = () => {
               Github <MdArrowOutward />
             </a>
             <a
-              href="https://www.linkedin.com/in/soham-kundu-b5a9a0250/"
+              href={siteConfig.social.linkedin}
               target="_blank"
               data-cursor="disable"
               className="contact-social"
@@ -42,10 +46,11 @@ const Contact = () => {
           </div>
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Soham Kundu</span>
+              {siteConfig.copyright.text} <br />
+              by <span>{siteConfig.name.full}</span>
             </h2>
             <h5>
-              <MdCopyright /> 2026
+              <MdCopyright /> {siteConfig.copyright.year}
             </h5>
           </div>
         </div>

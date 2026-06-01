@@ -4,7 +4,11 @@ import "./styles/Landing.css";
 const Landing = ({ children }: PropsWithChildren) => {
   return (
     <>
-      <div className="landing-section" id="landingDiv">
+      <div className="landing-section dot-grid-bg" id="landingDiv">
+        {/* Ambient glow orbs — subtle, positioned, not the old pink blobs */}
+        <div className="landing-glow landing-glow-cyan"></div>
+        <div className="landing-glow landing-glow-violet"></div>
+
         <div className="landing-container">
           <div className="landing-intro">
             <h2>Hello! I'm</h2>
@@ -13,6 +17,7 @@ const Landing = ({ children }: PropsWithChildren) => {
               <br />
               <span>KUNDU</span>
             </h1>
+            <div className="landing-accent-line"></div>
           </div>
           <div className="landing-info">
             <h3>A Full Stack</h3>

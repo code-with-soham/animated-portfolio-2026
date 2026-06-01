@@ -41,7 +41,7 @@ const Navbar = () => {
   }, []);
   return (
     <>
-      <div className="header">
+      <div className="header glass-card">
         <a href="/#" className="navbar-title" data-cursor="disable">
           SK
         </a>
@@ -71,8 +71,6 @@ const Navbar = () => {
         </ul>
       </div>
 
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
       <div className="nav-fade"></div>
     </>
   );

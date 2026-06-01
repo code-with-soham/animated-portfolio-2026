@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
 
-import Marquee from "react-fast-marquee";
-
 const Loading = ({ percent }: { percent: number }) => {
   const { setIsLoading } = useLoading();
   const [loaded, setLoaded] = useState(false);
@@ -48,24 +46,17 @@ const Loading = ({ percent }: { percent: number }) => {
         <a href="/#" className="loader-title" data-cursor="disable">
           SK
         </a>
-        <div className={`loaderGame ${clicked && "loader-out"}`}>
-          <div className="loaderGame-container">
-            <div className="loaderGame-in">
-              {[...Array(27)].map((_, index) => (
-                <div className="loaderGame-line" key={index}></div>
-              ))}
-            </div>
-            <div className="loaderGame-ball"></div>
-          </div>
-        </div>
       </div>
       <div className="loading-screen">
-        <div className="loading-marquee">
-          <Marquee>
-            <span> A Full Stack Developer</span> <span>A MERN Stack Developer</span>
-            <span> A Full Stack Developer</span> <span>A MERN Stack Developer</span>
-          </Marquee>
+        {/* Minimal tagline */}
+        <div className="loading-tagline">
+          <span>Full Stack Developer</span>
+          <span className="loading-tagline-dot"></span>
+          <span>MERN Stack</span>
+          <span className="loading-tagline-dot"></span>
+          <span>AI Integrations</span>
         </div>
+
         <div
           className={`loading-wrap ${clicked && "loading-clicked"}`}
           onMouseMove={(e) => handleMouseMove(e)}
@@ -78,7 +69,13 @@ const Loading = ({ percent }: { percent: number }) => {
                   Loading <span>{percent}%</span>
                 </div>
               </div>
-              <div className="loading-box"></div>
+              {/* Gradient progress bar */}
+              <div className="loading-progress-track">
+                <div
+                  className="loading-progress-bar"
+                  style={{ width: `${percent}%` }}
+                ></div>
+              </div>
             </div>
             <div className="loading-content2">
               <span>Welcome</span>

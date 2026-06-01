@@ -1,6 +1,12 @@
+/* ==========================================================================
+   App-level layout — Section containers & text rendering optimizations
+   ========================================================================== */
+
 .section-container {
   width: 1300px;
 }
+
+/* GPU-accelerated text rendering for animated text */
 .title,
 .para {
   font-kerning: none;
@@ -9,20 +15,74 @@
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
 }
+
+/* ── Bento Grid ── */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(260px, auto);
+  gap: 20px;
+  width: 100%;
+}
+
+.bento-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.bento-tall {
+  grid-row: span 2;
+}
+
+.bento-wide {
+  grid-column: span 2;
+}
+
+/* ── Responsive section containers ── */
 @media only screen and (max-width: 1600px) {
   .section-container {
     width: 1200px;
     max-width: calc(100% - 160px);
   }
 }
+
 @media only screen and (max-width: 1400px) {
   .section-container {
     width: 900px;
   }
 }
+
 @media only screen and (max-width: 900px) {
   .section-container {
     width: 500px;
     max-width: var(--cWidth);
+  }
+
+  /* Bento collapses to 2 columns on tablet */
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(220px, auto);
+  }
+
+  .bento-large {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .bento-tall {
+    grid-row: span 1;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  /* Bento collapses to 1 column on mobile */
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(200px, auto);
+  }
+
+  .bento-large,
+  .bento-wide {
+    grid-column: span 1;
   }
 }
